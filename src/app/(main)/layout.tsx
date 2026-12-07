@@ -1,4 +1,5 @@
 import { DeviceProvider } from "@/context/DeviceContext";
+import AppShell from "@/components/layout/AppShell";
 import Toast from "@/components/layout/Toast";
 
 export default function MainLayout({
@@ -8,7 +9,7 @@ export default function MainLayout({
 }) {
   return (
     <DeviceProvider>
-      {children}
+      <AppShell>{children}</AppShell>
       <Toast />
     </DeviceProvider>
   );

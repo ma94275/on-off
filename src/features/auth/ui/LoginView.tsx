@@ -63,11 +63,9 @@ export default function LoginView() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 py-12">
       <div className="flex w-full max-w-[360px] flex-col gap-6">
         <div className="flex flex-col items-center gap-4 text-center">
-          <Logo size={36} withText={false} />
+          <Logo size={44} />
           <div className="flex flex-col gap-1">
-            <h1 className="text-xl font-semibold tracking-tight text-ink">
-              on &amp; off 관리자 로그인
-            </h1>
+            <h1 className="text-lg font-semibold tracking-tight text-ink">관리자 로그인</h1>
             <p className="text-[13px] text-ink-3">
               스위치 관리 콘솔에 접속하려면 로그인하세요
             </p>
@@ -76,7 +74,7 @@ export default function LoginView() {
 
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-6"
+          className="flex flex-col gap-4 rounded-md border border-line bg-surface p-6"
         >
           {USE_MOCK && (
             <p className="rounded-md bg-partial-bg px-3 py-2 text-xs leading-relaxed text-partial-text">

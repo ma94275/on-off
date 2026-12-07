@@ -2,10 +2,12 @@
 
 /*
  * 색의 역할
- *  - 중립(canvas/surface/subtle/line/ink) : 레이아웃, 텍스트, 버튼 등 일반 UI
- *  - 상태(on/partial/off)                 : 켜짐 · 일부 켜짐 · 꺼짐 표현에만 사용
- *  - danger                               : 삭제 등 파괴적 동작
- *  브랜드 그린/골드는 로고 마크에만 남기고 UI에는 쓰지 않는다.
+ *  - 중립(canvas/surface/subtle/line/ink) : 레이아웃, 텍스트, 일반 버튼
+ *  - 그린 시스템 : on(포인트) 버튼·토글·활성 점 / on-text(딥) 강조 숫자·활성 텍스트
+ *                 on-bg(연한) 주요 통계·활성 탭 배경 / forest(다크) 사이드바
+ *                 진행 바·그래프 등 장식에는 쓰지 않는다.
+ *  - partial/off : 작은 상태 점에만 사용
+ *  - danger      : 삭제 등 파괴적 동작
  */
 @theme {
   --font-sans:
@@ -15,31 +17,33 @@
     ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
 
   /* 중립 */
-  --color-canvas: #f6f7f6;
+  --color-canvas: #ffffff; /* 기본 배경 */
   --color-surface: #ffffff;
-  --color-subtle: #f1f2f1;
-  --color-line: #e4e6e3;
-  --color-line-strong: #cfd3ce;
+  --color-subtle: #f3f8f4; /* 보조 배경 */
+  --color-line: #e5eae6; /* 테두리 */
+  --color-line-strong: #d3dbd5;
 
-  --color-ink: #121613;
-  --color-ink-2: #4a514c;
-  --color-ink-3: #6b726d;
-  --color-ink-4: #9aa09b;
+  --color-ink: #252d28; /* 기본 텍스트 */
+  --color-ink-2: #4a554e;
+  --color-ink-3: #7d8981; /* 보조 텍스트 */
+  --color-ink-4: #a8b2ab;
 
-  /* 상태: 켜짐 */
-  --color-on: #1f9d4a;
-  --color-on-text: #17773a;
-  --color-on-bg: #eaf6ee;
+  /* 그린 시스템: 명도별로 역할을 나눈다 */
+  --color-on: #239b58; /* 포인트 그린 — 주요 버튼, 켜진 토글, 활성 점 */
+  --color-on-hover: #167443;
+  --color-on-text: #167443; /* 딥그린 — 강조 숫자, 활성 탭 텍스트 */
+  --color-on-bg: #dcefe1; /* 연한 그린 — 주요 통계·활성 탭 배경 */
+  --color-forest: #124d32; /* 다크 그린 — 사이드바 */
 
-  /* 상태: 일부 켜짐 / 주의 */
+  /* 상태: 일부 켜짐 (작은 상태 점에만 사용) */
   --color-partial: #d99a12;
   --color-partial-text: #8a5b00;
   --color-partial-bg: #fcf4e2;
 
-  /* 상태: 꺼짐 */
-  --color-off: #c3c8c4;
-  --color-off-text: #6b726d;
-  --color-off-bg: #f1f2f1;
+  /* 상태: 꺼짐 / 비활성 */
+  --color-off: #d3dad5;
+  --color-off-text: #7d8981;
+  --color-off-bg: #f3f8f4;
 
   /* 위험 */
   --color-danger: #c2372f;
@@ -48,7 +52,6 @@
 
   /* 로고 전용 */
   --color-brand: #3dc853;
-  --color-forest: #173b28;
 
   --shadow-pop: 0 8px 24px rgba(18, 22, 19, 0.12), 0 1px 2px rgba(18, 22, 19, 0.08);
 

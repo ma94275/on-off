@@ -36,7 +36,7 @@ export default function AdminIdentity() {
     <span className="flex items-center gap-2">
       <span
         aria-hidden="true"
-        className="flex h-7 w-7 items-center justify-center rounded-md bg-subtle text-xs font-semibold text-ink-2"
+        className="flex h-7 w-7 items-center justify-center rounded-md bg-on-bg text-xs font-semibold text-on-text"
       >
         {initial}
       </span>

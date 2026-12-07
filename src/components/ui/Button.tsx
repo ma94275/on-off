@@ -7,15 +7,15 @@ type Size = "sm" | "md";
 const VARIANT: Record<Variant, string> = {
   // 화면당 1개 정도의 핵심 동작
   primary:
-    "bg-ink text-white hover:bg-ink/85 disabled:bg-ink/40",
+    "bg-on text-white hover:bg-on-hover disabled:bg-off disabled:text-white",
   // 일반 동작
   secondary:
-    "border border-line-strong bg-surface text-ink hover:bg-subtle disabled:text-ink-4",
+    "border border-line-strong bg-surface text-ink hover:bg-subtle disabled:text-ink-4 disabled:hover:bg-surface",
   // 보조 동작 (텍스트에 가까움)
   ghost: "text-ink-2 hover:bg-subtle hover:text-ink disabled:text-ink-4",
   // 파괴적 동작
   danger:
-    "border border-line bg-surface text-danger hover:border-danger-line hover:bg-danger-bg disabled:opacity-50",
+    "text-danger hover:bg-danger-bg disabled:opacity-50",
 };
 
 const SIZE: Record<Size, string> = {

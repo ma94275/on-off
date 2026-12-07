@@ -3,8 +3,7 @@ import { useState, useRef, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useDeviceContext } from "@/context/DeviceContext";
 import { ApiRequestError } from "@/lib/api";
-import PageShell from "@/components/layout/PageShell";
-import Breadcrumb from "@/components/layout/Breadcrumb";
+import PageShell, { PageHeader } from "@/components/layout/PageShell";
 import Button, { LinkButton } from "@/components/ui/Button";
 
 interface SwitchDraft {
@@ -48,14 +47,14 @@ function FormSection({
   children,
 }: {
   title: string;
-  help: string;
+  help?: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid gap-4 border-b border-line px-5 py-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-8">
+    <div className="grid gap-4 border-t border-line py-8 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
       <div className="flex flex-col gap-1">
-        <h2 className="text-sm font-semibold text-ink">{title}</h2>
-        <p className="text-[13px] leading-relaxed text-ink-3">{help}</p>
+        <h2 className="text-sm font-medium text-ink">{title}</h2>
+        {help && <p className="text-[13px] leading-relaxed text-ink-3">{help}</p>}
       </div>
       <div className="flex flex-col gap-4">{children}</div>
     </div>
@@ -136,7 +135,7 @@ export default function CreateZoneView() {
   if (created) {
     return (
       <PageShell>
-        <div className="mx-auto flex w-full max-w-lg flex-col overflow-hidden rounded-lg border border-line bg-surface">
+        <div className="mx-auto mt-6 flex w-full max-w-lg flex-col overflow-hidden rounded-md border border-line bg-surface">
           <div className="flex flex-col gap-1.5 px-6 pb-5 pt-6">
             <span className="flex items-center gap-2 text-[13px] font-medium text-on-text">
               <span className="h-2 w-2 rounded-full bg-on" />
@@ -153,7 +152,7 @@ export default function CreateZoneView() {
           <div className="flex flex-col gap-1.5 px-6 pb-6">
             <span className="text-xs text-ink-3">deviceKey</span>
             <div className="flex items-stretch overflow-hidden rounded-md border border-line-strong">
-              <code className="flex-1 break-all bg-canvas px-3 py-2 font-mono text-[13px] text-ink">
+              <code className="flex-1 break-all bg-subtle px-3 py-2 font-mono text-[13px] text-ink">
                 {created.deviceKey}
               </code>
               <button
@@ -168,7 +167,7 @@ export default function CreateZoneView() {
             </div>
           </div>
 
-          <div className="flex justify-end border-t border-line bg-canvas px-6 py-3">
+          <div className="flex justify-end border-t border-line px-6 py-3">
             <Button variant="primary" onClick={() => router.push("/")}>
               완료
             </Button>
@@ -180,24 +179,16 @@ export default function CreateZoneView() {
 
   return (
     <PageShell>
-      <div className="flex flex-col gap-3">
-        <Breadcrumb current="구역 추가" />
-        <div className="flex flex-col gap-1">
-          <h1 className="text-xl font-semibold tracking-tight text-ink">구역 추가</h1>
-          <p className="text-[13px] text-ink-3">
-            구역과 스위치를 등록하면 발급되는 deviceKey를 ESP32에 넣어 바로 연동할 수 있어요.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="구역 추가"
+        description="생성 후 발급되는 deviceKey를 ESP32에 입력하면 연동됩니다."
+      />
 
       <form
         onSubmit={handleSubmit}
-        className="overflow-hidden rounded-lg border border-line bg-surface"
+        className="flex max-w-3xl flex-col"
       >
-        <FormSection
-          title="구역 정보"
-          help="대시보드 목록에 표시되는 이름과 설명입니다."
-        >
+        <FormSection title="구역 정보">
           <Field label="구역 이름" required>
             <input
               value={deviceName}
@@ -219,12 +210,12 @@ export default function CreateZoneView() {
 
         <FormSection
           title="스위치"
-          help="구역에 연결할 스위치와 리모컨 IR 코드를 입력하세요. 위에서부터 순서대로 번호가 매겨집니다."
+          help="위에서부터 순서대로 번호가 매겨집니다."
         >
           <ol className="flex flex-col gap-3">
             {switches.map((s, index) => (
               <li key={s.key} className="overflow-hidden rounded-md border border-line">
-                <div className="flex h-10 items-center justify-between border-b border-line bg-canvas px-3">
+                <div className="flex h-10 items-center justify-between border-b border-line bg-subtle px-3">
                   <span className="truncate text-[13px] font-medium text-ink-2">
                     <span className="mr-2 tabular-nums text-ink-4">
                       {String(index + 1).padStart(2, "0")}
@@ -287,13 +278,13 @@ export default function CreateZoneView() {
           <button
             type="button"
             onClick={addSwitch}
-            className="flex h-9 items-center justify-center rounded-md border border-dashed border-line-strong text-[13px] text-ink-2 transition-colors hover:border-ink-4 hover:bg-canvas hover:text-ink"
+            className="flex h-9 items-center justify-center rounded-md border border-dashed border-line-strong text-[13px] text-ink-2 transition-colors hover:border-ink-4 hover:bg-subtle hover:text-ink"
           >
             + 스위치 추가
           </button>
         </FormSection>
 
-        <div className="flex flex-col-reverse gap-3 bg-canvas px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col-reverse gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-[13px] text-danger" role="alert">
             {error}
           </span>

@@ -13,7 +13,7 @@ const STATUS_CONFIG: Record<
   connected: {
     label: "시스템 정상",
     dotClass: "bg-on",
-    textClass: "text-ink-2",
+    textClass: "text-ink-3",
   },
   disconnected: {
     label: "연결 끊김",
@@ -36,12 +36,7 @@ export default function ApiStatusBadge() {
       className={`flex items-center gap-2 text-[13px] ${config.textClass}`}
       title={`백엔드 연결 상태: ${config.label}`}
     >
-      <span className="relative flex h-2 w-2">
-        {apiStatus === "connected" && (
-          <span className="absolute inset-0 animate-ping rounded-full bg-on opacity-40 [animation-duration:2.5s]" />
-        )}
-        <span className={`relative h-2 w-2 rounded-full ${config.dotClass}`} />
-      </span>
+      <span className={`h-1.5 w-1.5 rounded-full ${config.dotClass}`} />
       <span className="hidden sm:inline">{config.label}</span>
     </span>
   );

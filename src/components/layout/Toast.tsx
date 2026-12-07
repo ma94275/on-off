@@ -21,7 +21,7 @@ export default function Toast() {
       <div
         key={notice.id}
         role={isError ? "alert" : "status"}
-        className="pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-3 rounded-lg bg-ink px-4 py-3 text-[13px] text-white shadow-pop"
+        className="pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-3 rounded-md bg-forest px-4 py-3 text-[13px] text-white shadow-pop"
       >
         <span
           className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${isError ? "bg-[#ff7a70]" : "bg-partial"}`}

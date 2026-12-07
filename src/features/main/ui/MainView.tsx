@@ -2,11 +2,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useDeviceContext } from "@/context/DeviceContext";
-import PageShell, { PageHeader } from "@/components/layout/PageShell";
+import PageShell from "@/components/layout/PageShell";
 import ActivateBadge from "@/components/badge/ActivateBadge";
 import CardButton from "@/components/button/CardButton";
-import Button, { LinkButton } from "@/components/ui/Button";
-import { ChevronRightIcon, PlusIcon } from "@/components/icons";
+import Button from "@/components/ui/Button";
+import { ChevronRightIcon } from "@/components/icons";
 import { getZoneStatus } from "@/entities/status/util";
 import { Status } from "@/entities/status/type";
 
@@ -74,16 +74,6 @@ export default function MainView() {
 
   return (
     <PageShell>
-      <PageHeader
-        title="관리 구역"
-        actions={
-          <LinkButton href="/new" variant="primary">
-            <PlusIcon className="h-3.5 w-3.5" />
-            구역 추가
-          </LinkButton>
-        }
-      />
-
       <dl className="grid grid-cols-2 gap-3">
         <Summary
           primary

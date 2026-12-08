@@ -10,7 +10,7 @@ export function clearCachedAdmin() {
   cachedUsername = null;
 }
 
-/** 헤더의 관리자 표시. 계정명은 GET /auth/me에서 가져온다. */
+/** 헤더의 관리자 이름 표시. 계정명은 GET /auth/me에서 가져온다. */
 export default function AdminIdentity() {
   const [username, setUsername] = useState<string | null>(cachedUsername);
 
@@ -23,29 +23,17 @@ export default function AdminIdentity() {
         if (alive) setUsername(user.username);
       })
       .catch(() => {
-        // 실패해도 헤더는 역할 라벨만으로 표시한다 (401은 apiFetch가 로그인으로 보냄)
+        // 실패하면 이름 자리를 비워 둔다 (401은 apiFetch가 로그인으로 보냄)
       });
     return () => {
       alive = false;
     };
   }, []);
 
-  const initial = (username ?? "A").slice(0, 1).toUpperCase();
-
+  // 계정별로 관리자1·관리자2처럼 구분되는 이름만 보여준다.
   return (
-    <span className="flex items-center gap-2">
-      <span
-        aria-hidden="true"
-        className="flex h-7 w-7 items-center justify-center rounded-md bg-on-bg text-xs font-semibold text-on-text"
-      >
-        {initial}
-      </span>
-      <span className="hidden flex-col leading-tight sm:flex">
-        <span className="text-[13px] font-medium text-ink">
-          {username ?? "…"}
-        </span>
-        <span className="text-[11px] text-ink-3">관리자</span>
-      </span>
+    <span className="max-w-[10rem] truncate text-[13px] font-medium text-ink">
+      {username ?? "…"}
     </span>
   );
 }

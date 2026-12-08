@@ -3,10 +3,10 @@
 /*
  * 색의 역할
  *  - 중립(canvas/surface/subtle/line/ink) : 레이아웃, 텍스트, 일반 버튼
- *  - 그린 시스템 : on(포인트) 버튼·토글·활성 점 / on-text(딥) 강조 숫자·활성 텍스트
+ *  - 그린 시스템 : on(포인트) 버튼·토글 / on-text(딥) 강조 숫자·활성 텍스트
  *                 on-bg(연한) 주요 통계·활성 탭 배경 / forest(다크) 사이드바
  *                 진행 바·그래프 등 장식에는 쓰지 않는다.
- *  - partial/off : 작은 상태 점에만 사용
+ *  - partial/off : 상태 배지 배경·텍스트
  *  - danger      : 삭제 등 파괴적 동작
  */
 @theme {
@@ -35,7 +35,7 @@
   --color-on-bg: #dcefe1; /* 연한 그린 — 주요 통계·활성 탭 배경 */
   --color-forest: #124d32; /* 다크 그린 — 사이드바 */
 
-  /* 상태: 일부 켜짐 (작은 상태 점에만 사용) */
+  /* 상태: 일부 켜짐 (상태 배지) */
   --color-partial: #d99a12;
   --color-partial-text: #8a5b00;
   --color-partial-bg: #fcf4e2;

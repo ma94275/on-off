@@ -18,19 +18,34 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <Sidebar />
       </aside>
 
-      {menuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="메뉴">
-          <button
-            type="button"
-            aria-label="메뉴 닫기"
-            onClick={closeMenu}
-            className="absolute inset-0 bg-forest/40"
-          />
-          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] shadow-pop">
-            <Sidebar onNavigate={closeMenu} onClose={closeMenu} />
-          </aside>
-        </div>
-      )}
+      {/* 열고 닫을 때 모두 애니메이션이 보이도록 항상 렌더링하고, 닫힌 상태는 inert로 숨긴다 */}
+      <div
+        className={`fixed inset-0 z-40 lg:hidden ${menuOpen ? "" : "pointer-events-none"}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="메뉴"
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+      >
+        <button
+          type="button"
+          aria-label="메뉴 닫기"
+          tabIndex={-1}
+          onClick={closeMenu}
+          className={`absolute inset-0 cursor-default bg-forest/10 transition-opacity duration-300 ease-out motion-reduce:transition-none ${
+            menuOpen ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <aside
+          className={`absolute inset-y-0 left-0 w-72 max-w-[85vw] transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none ${
+            menuOpen
+              ? "translate-x-0 shadow-pop"
+              : "-translate-x-full shadow-none"
+          }`}
+        >
+          <Sidebar onNavigate={closeMenu} onClose={closeMenu} />
+        </aside>
+      </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <AppHeader onOpenMenu={() => setMenuOpen(true)} />

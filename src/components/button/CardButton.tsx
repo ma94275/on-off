@@ -1,23 +1,27 @@
-interface SummaryCardProps {
-  title: string;
+interface CardButtonProps {
+  title: React.ReactNode;
   isSelected: boolean;
   onClick: () => void;
+  /** 탭으로 쓸 때 role="tab" */
+  role?: "tab";
+  hint?: string;
 }
 
-export default function CardButton({
-  title,
-  isSelected,
-  onClick,
-}: SummaryCardProps) {
+/** 세그먼트 컨트롤 · 탭의 한 칸 */
+export default function CardButton({ title, isSelected, onClick, role, hint }: CardButtonProps) {
   return (
     <button
-      className={`flex items-center border border-border-default rounded-md py-1.5 px-3.5 cursor-pointer
-      text-[12px] font-sans font-medium transition-colors duration-200 ${
-        isSelected
-          ? "bg-surface-20 border-border-hover text-text-10"
-          : "bg-surface-10 text-text-30 hover:text-text-20"
-      }`}
+      type="button"
+      role={role}
+      aria-selected={role === "tab" ? isSelected : undefined}
+      aria-pressed={role === "tab" ? undefined : isSelected}
+      title={hint}
       onClick={onClick}
+      className={`flex h-7 shrink-0 items-center rounded px-2.5 text-[13px] transition-colors ${
+        isSelected
+          ? "bg-on-bg font-medium text-on-text"
+          : "text-ink-3 hover:bg-subtle hover:text-ink"
+      }`}
     >
       {title}
     </button>

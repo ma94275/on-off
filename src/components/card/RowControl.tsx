@@ -1,34 +1,25 @@
-import ActivateBadge from "../badge/ActivateBadge";
 import Switch from "../switch/Switch";
 import ControlProps from "@/entities/control/type";
 
-export default function RowControl({
-  title,
-  description,
-  isOn,
-  onClick,
-}: ControlProps) {
+/** 목록형 보기의 한 행. 행 어디를 눌러도 토글된다. 상태는 토글과 작은 텍스트로만 구분한다. */
+export default function RowControl({ number, title, description, isOn, onClick }: ControlProps) {
   return (
-    <div
-      className={`flex items-center w-full justify-between px-5 py-4 rounded-[14px] border
-        ${
-          isOn
-            ? "border-green-20 bg-green-50"
-            : "border-border-default bg-surface-10"
-        }`}
+    <li
+      onClick={onClick}
+      className="grid cursor-pointer grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-4 border-b border-line px-4 py-3.5 transition-colors last:border-b-0 hover:bg-subtle/60 sm:grid-cols-[28px_minmax(0,1fr)_64px_auto] sm:gap-6 sm:px-5"
     >
-      <div className="flex flex-col gap-1">
-        <span className="font-sans text-sm font-medium">{title}</span>
-        <span className="font-sans text-xs text-text-30">{description}</span>
+      <span className="text-[13px] tabular-nums text-ink-4">{String(number).padStart(2, "0")}</span>
+      <div className="min-w-0">
+        <p className="truncate text-sm font-medium text-ink">{title}</p>
+        {description && <p className="truncate text-[13px] text-ink-3">{description}</p>}
       </div>
-      <div className="flex items-center gap-3">
-        <ActivateBadge
-          status={isOn ? "on" : "off"}
-          onLabel="켜짐"
-          offLabel="꺼짐"
-        />
-        <Switch isOn={isOn} onClick={onClick} />
-      </div>
-    </div>
+      <span
+        className={`hidden items-center gap-2 text-[13px] sm:flex ${isOn ? "text-on-text" : "text-ink-3"}`}
+      >
+        <span className={`h-1.5 w-1.5 rounded-full ${isOn ? "bg-on" : "bg-off"}`} />
+        {isOn ? "켜짐" : "꺼짐"}
+      </span>
+      <Switch isOn={isOn} onClick={onClick} label={`${title} 전원`} />
+    </li>
   );
 }

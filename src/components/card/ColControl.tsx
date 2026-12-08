@@ -1,33 +1,28 @@
-import StatusDot from "../dot/StatusDot";
 import Switch from "../switch/Switch";
 import ControlProps from "@/entities/control/type";
 
-export default function ColControl({
-  title,
-  description,
-  isOn,
-  onClick,
-}: ControlProps) {
+/** 카드형 보기의 타일. 배경색 없이 토글과 작은 상태 텍스트로만 구분한다. */
+export default function ColControl({ number, title, description, isOn, onClick }: ControlProps) {
   return (
     <div
-      className={`flex flex-col w-100% px-5 py-4 rounded-[14px] border
-      ${isOn ? "border-green-20 bg-green-50" : "border-border-default bg-surface-10"}`}
+      onClick={onClick}
+      className="flex cursor-pointer flex-col gap-4 rounded-md border border-line p-4 transition-colors hover:border-line-strong"
     >
-      <div className="flex flex-col gap-1 mb-5">
-        <span className="font-sans text-sm font-medium">{title}</span>
-        <span className="font-sans text-xs text-text-30">{description}</span>
-      </div>
-      <div className="flex flex-col items-start gap-2 border-t border-border-default pt-4">
-        <span className="flex items-center gap-2">
-          <StatusDot status={isOn ? "on" : "off"} />
-          <span
-            className={`font-mono text-xs
-            ${isOn ? "text-green-10" : "text-text-30"}`}
-          >
-            {isOn ? "켜짐" : "꺼짐"}
+      <div className="min-w-0">
+        <p className="truncate text-sm font-medium text-ink">
+          <span className="mr-2 text-[13px] font-normal tabular-nums text-ink-4">
+            {String(number).padStart(2, "0")}
           </span>
+          {title}
+        </p>
+        {description && <p className="truncate text-[13px] text-ink-3">{description}</p>}
+      </div>
+      <div className="flex items-center justify-between gap-3">
+        <span className={`flex items-center gap-2 text-[13px] ${isOn ? "text-on-text" : "text-ink-3"}`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${isOn ? "bg-on" : "bg-off"}`} />
+          {isOn ? "켜짐" : "꺼짐"}
         </span>
-        <Switch isOn={isOn} onClick={onClick} />
+        <Switch isOn={isOn} onClick={onClick} label={`${title} 전원`} />
       </div>
     </div>
   );

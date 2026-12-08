@@ -1,20 +1,30 @@
 interface SwitchProps {
   isOn: boolean;
   onClick: () => void;
+  label?: string;
 }
 
-export default function Switch({ isOn, onClick }: SwitchProps) {
+/** ON/OFF 토글. 켜짐은 그린 트랙 + 오른쪽 손잡이, 꺼짐은 회색 트랙 + 왼쪽 손잡이. */
+export default function Switch({ isOn, onClick, label }: SwitchProps) {
   return (
-    <div
-      className={`flex items-center px-[3px] py-[2px] w-11 h-[25px] border rounded-full relative 
-      transition-colors duration-200 hover:cursor-pointer
-      ${isOn ? "bg-green-10 border-green-10 shadow-[0_0_8px_rgba(74,222,128,0.4)]" : "bg-border-hover border-border-default"}`}
-      onClick={onClick}
+    <button
+      type="button"
+      role="switch"
+      aria-checked={isOn}
+      aria-label={label}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full p-[3px] transition-colors duration-150 ${
+        isOn ? "bg-on hover:bg-on-hover" : "bg-off hover:bg-line-strong"
+      }`}
     >
-      <div
-        className={`w-[19px] h-[19px] rounded-full bg-white absolute transition-transform duration-220 ease-[cubic-bezier(.34,1.56,.64,1)] 
-        ${isOn ? "translate-x-4.5" : "translate-x-0"}`}
-      ></div>
-    </div>
+      <span
+        className={`h-[18px] w-[18px] rounded-full bg-white shadow-[0_1px_2px_rgba(23,28,25,0.2)] transition-transform duration-150 ease-out ${
+          isOn ? "translate-x-5" : "translate-x-0"
+        }`}
+      />
+    </button>
   );
 }
